@@ -136,6 +136,14 @@
         .dc-col span,.dc-col b{font-size:9px;font-weight:700;color:#94a3b8;}
         .dc-col i{width:100%;border-radius:5px 5px 2px 2px;background:var(--c);opacity:.45;}
         .dc-col.on i{opacity:1;}.dc-col.on b,.dc-col.on span{color:var(--c);}
+        /* ── Batang & bar 3D ── */
+        .dc-col i,.bar3d{position:relative;margin-top:5px;}
+        .dc-col i{width:calc(100% - 5px);margin-right:5px;border-radius:0;}
+        .bar3d{width:calc(100% - 5px);margin-right:5px;background:var(--c);}
+        .dc-col i::before,.bar3d::before{content:"";position:absolute;left:0;top:-5px;width:100%;height:5px;background:var(--c);filter:brightness(1.35);transform-origin:bottom;transform:skewX(-45deg);}
+        .dc-col i::after,.bar3d::after{content:"";position:absolute;right:-5px;top:0;width:5px;height:100%;background:var(--c);filter:brightness(.65);transform-origin:left;transform:skewY(-45deg);}
+        .dc-col i.nol::before,.dc-col i.nol::after{display:none;}
+        .tabung{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(0,0,0,.28));box-shadow:0 2px 3px rgba(0,0,0,.18);}
         .set-chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;}
         .set-chip{flex-shrink:0;border:1px solid #e2e8f0;background:#fff;color:#64748b;border-radius:99px;padding:8px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;}
         .set-chip.on,.dc-mode.on{background:#4f46e5;border-color:#4f46e5;color:#fff;}
@@ -326,7 +334,7 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;">
         <div class="glass-card" style="border-radius:14px;padding:14px;border:1px solid #e2e8f0;border-left:4px solid #6366f1;"><div style="font-size:9px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;">Total Checked</div><div id="d-checked" style="font-size:22px;font-weight:900;color:#0f172a;margin:3px 0 2px;">0 Pcs</div><div style="font-size:9px;color:#94a3b8;">Semua waktu</div></div>
         <div class="glass-card" style="border-radius:14px;padding:14px;border:1px solid #e2e8f0;border-left:4px solid #f43f5e;"><div style="font-size:9px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;">NG Inspeksi</div><div id="d-ng" style="font-size:22px;font-weight:900;color:#0f172a;margin:3px 0 2px;">0 Pcs</div><div id="d-dr" style="font-size:9px;color:#f43f5e;font-weight:700;">0.00% Defect</div></div>
-        <div class="glass-card" style="border-radius:14px;padding:14px;border:1px solid #e2e8f0;border-left:4px solid #10b981;"><div style="font-size:9px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;">Yield Rate</div><div id="d-yield" style="font-size:22px;font-weight:900;color:#0f172a;margin:3px 0 6px;">100%</div><div style="background:#f1f5f9;border-radius:99px;height:5px;overflow:hidden;"><div id="d-ybar" style="background:#10b981;height:5px;width:100%;border-radius:99px;transition:width .5s;"></div></div></div>
+        <div class="glass-card" style="border-radius:14px;padding:14px;border:1px solid #e2e8f0;border-left:4px solid #10b981;"><div style="font-size:9px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;">Yield Rate</div><div id="d-yield" style="font-size:22px;font-weight:900;color:#0f172a;margin:3px 0 6px;">100%</div><div style="background:#f1f5f9;border-radius:99px;height:10px;overflow:hidden;"><div id="d-ybar" class="tabung" style="background:#10b981;height:10px;width:100%;border-radius:99px;transition:width .5s;"></div></div></div>
     </div></div>
 
     <div><div style="font-size:9px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px;display:flex;align-items:center;gap:5px;"><i class="fas fa-triangle-exclamation" style="color:#f43f5e;"></i> Scrap / NG — Keseluruhan</div>
@@ -1221,6 +1229,7 @@ const API_TOKEN = '';
 // ══════════════════════════════════════════════════════════════
 const APP_NAME = 'LogKerja QC Pro';
 const APP_RELEASES = [
+  { v:'v1.0.3', tgl:'22 Des 2026', jam:'21:39', cat:'semua grafik tampil dengan efek 3D' },
   { v:'v1.0.2', tgl:'22 Des 2026', jam:'21:34', cat:'kartu versi kini hanya tampil di menu Pengaturan' },
   { v:'v1.0.1', tgl:'22 Des 2026', jam:'21:23', cat:'pesan gagal koneksi kini menampilkan penyebab asli, dan kartu versi aplikasi ditambahkan' },
   { v:'v1.0.0', tgl:'22 Des 2026', jam:'20:00', cat:'migrasi ke GitHub Pages dengan backend Google Apps Script' }
@@ -1373,7 +1382,7 @@ function renderTargetHarian(){
         const capaiY=yieldHariIni>=targetYield;
         html+='<div>'+
             '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;"><span style="font-size:10.5px;font-weight:700;color:#475569;">Yield Rate</span><span style="font-size:11.5px;font-weight:800;color:'+(capaiY?'#059669':'#dc2626')+';">'+yieldHariIni.toFixed(1)+'% / min. '+targetYield+'%'+(capaiY?' <i class="fas fa-circle-check" style="font-size:10px;"></i>':' <i class="fas fa-triangle-exclamation" style="font-size:10px;"></i>')+'</span></div>'+
-            '<div style="background:#f1f5f9;border-radius:99px;height:8px;overflow:hidden;"><div style="background:'+(capaiY?'#10b981':'#f43f5e')+';height:8px;width:'+persenYield+'%;border-radius:99px;transition:width .5s;"></div></div>'+
+            '<div style="background:#f1f5f9;border-radius:99px;height:8px;overflow:hidden;"><div class="tabung" style="background-color:'+(capaiY?'#10b981':'#f43f5e')+';height:8px;width:'+persenYield+'%;border-radius:99px;transition:width .5s;"></div></div>'+
         '</div>';
     }
     body.innerHTML=html;
@@ -1381,23 +1390,71 @@ function renderTargetHarian(){
 
 // ── CHARTS ──
 function dc(c){if(c){try{c.destroy();}catch(e){}}return null;}
+// ── Efek 3D untuk Chart.js ──
+function warna3d(h,f){return '#'+[1,3,5].map(i=>{let v=parseInt(h.slice(i,i+2),16);v=f<0?v*(1+f):v+(255-v)*f;return Math.round(v).toString(16).padStart(2,'0');}).join('');}
+function poly3d(x,p,c){x.fillStyle=c;x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();x.fill();}
+const BAR3D={id:'bar3d',beforeDatasetDraw(ch,a){
+  const x=ch.ctx,col=ch.data.datasets[a.index].backgroundColor,h=ch.options.indexAxis==='y',d=8;
+  ch.getDatasetMeta(a.index).data.forEach(e=>{
+    const p=e.getProps(['x','y','base','width','height'],false);
+    const l=h?p.base:p.x-p.width/2,r=h?p.x:p.x+p.width/2,t=h?p.y-p.height/2:p.y,b=h?p.y+p.height/2:p.base;
+    if(r-l<1||b-t<1)return;
+    const g=h?x.createLinearGradient(0,t,0,b):x.createLinearGradient(l,0,r,0);
+    g.addColorStop(0,warna3d(col,.3));g.addColorStop(1,warna3d(col,-.1));
+    poly3d(x,[[l,t],[l+d,t-d],[r+d,t-d],[r,t]],warna3d(col,.5));
+    poly3d(x,[[r,t],[r+d,t-d],[r+d,b-d],[r,b]],warna3d(col,-.4));
+    poly3d(x,[[l,t],[r,t],[r,b],[l,b]],g);
+  });
+  return false;
+}};
+const MIRING=.62,TEBAL=18;
+const PIE3D={id:'pie3d',
+  // area sentuh & posisi tooltip mengikuti bentuk donut yang miring
+  afterUpdate(ch){
+    ch.getDatasetMeta(0).data.forEach(e=>{
+      const asli=Object.getPrototypeOf(e);
+      e.inRange=function(mx,my,final){return asli.inRange.call(this,mx,this.y+(my-(this.y-TEBAL/2))/MIRING,final);};
+      e.tooltipPosition=function(final){const q=asli.tooltipPosition.call(this,final);return {x:q.x,y:this.y-TEBAL/2+(q.y-this.y)*MIRING};};
+    });
+  },
+  beforeDatasetDraw(ch,a){
+    const x=ch.ctx,cols=ch.data.datasets[a.index].backgroundColor,arcs=ch.getDatasetMeta(a.index).data;
+    for(let y=TEBAL;y>=0;y--)arcs.forEach((e,i)=>{
+      const p=e.getProps(['x','y','startAngle','endAngle','innerRadius','outerRadius'],false);
+      if(p.endAngle-p.startAngle<.001)return;
+      const c=cols[i%cols.length];
+      x.save();x.translate(p.x,p.y-TEBAL/2+y);x.scale(1,MIRING);x.beginPath();
+      x.arc(0,0,p.outerRadius,p.startAngle,p.endAngle);x.arc(0,0,p.innerRadius,p.endAngle,p.startAngle,true);x.closePath();
+      x.fillStyle=y?warna3d(c,-.35):c;x.fill();
+      if(!y){x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();}
+      x.restore();
+    });
+    return false;
+  }};
+const LINE3D={id:'line3d',beforeDatasetDraw(ch,a){
+  const x=ch.ctx,p=ch.getDatasetMeta(a.index).data.filter(e=>!e.skip),d=9,bt=ch.chartArea.bottom;
+  for(let i=0;i<p.length-1;i++){const s=p[i],e=p[i+1];
+    poly3d(x,[[s.x,s.y],[e.x,e.y],[e.x,bt],[s.x,bt]],'rgba(16,185,129,.22)');
+    poly3d(x,[[s.x,s.y],[s.x+d,s.y-d],[e.x+d,e.y-d],[e.x,e.y]],e.y<s.y?'#6ee7b7':'#34d399');
+  }
+}};
 function renderCharts(acts){
   const tc={};acts.forEach(a=>tc[a.type]=(tc[a.type]||0)+(parseInt(a.qty)||0));
-  pieChart=dc(pieChart);pieChart=new Chart(document.getElementById('chart-pie'),{type:'doughnut',data:{labels:Object.keys(tc),datasets:[{data:Object.values(tc),backgroundColor:COLORS,borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:9,weight:'bold'},boxWidth:10,padding:5}}}}});
+  pieChart=dc(pieChart);pieChart=new Chart(document.getElementById('chart-pie'),{type:'doughnut',plugins:[PIE3D],data:{labels:Object.keys(tc),datasets:[{data:Object.values(tc),backgroundColor:COLORS,borderWidth:2,borderColor:'#fff'}]},options:{layout:{padding:{top:10,right:10}},responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:9,weight:'bold'},boxWidth:10,padding:5}}}}});
   const dm={};acts.forEach(a=>{const l='['+a.partNumber+'] '+a.namaPart;if(a.ng>0)dm[l]=(dm[l]||0)+a.ng;});
   const top5=Object.entries(dm).sort((x,y)=>y[1]-x[1]).slice(0,5);
-  barChart=dc(barChart);barChart=new Chart(document.getElementById('chart-bar'),{type:'bar',data:{labels:top5.map(d=>d[0].length>16?d[0].slice(0,16)+'…':d[0]),datasets:[{label:'NG',data:top5.map(d=>d[1]),backgroundColor:'#f43f5e',borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:9}}},x:{grid:{display:false},ticks:{font:{size:9}}}},plugins:{legend:{display:false}}}});
+  barChart=dc(barChart);barChart=new Chart(document.getElementById('chart-bar'),{type:'bar',plugins:[BAR3D],data:{labels:top5.map(d=>d[0].length>16?d[0].slice(0,16)+'…':d[0]),datasets:[{label:'NG',data:top5.map(d=>d[1]),backgroundColor:'#f43f5e',maxBarThickness:28}]},options:{layout:{padding:{top:10,right:10}},responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:9}}},x:{grid:{display:false},ticks:{font:{size:9}}}},plugins:{legend:{display:false}}}});
   const src={};scrapData.forEach(s=>src[s.sumber]=(src[s.sumber]||0)+(parseInt(s.qty)||0));
-  ngSrcChart=dc(ngSrcChart);ngSrcChart=new Chart(document.getElementById('chart-ng-source'),{type:'doughnut',data:{labels:Object.keys(src),datasets:[{data:Object.values(src),backgroundColor:Object.keys(src).map(k=>SRC_COLOR[k]||'#94a3b8'),borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:9,weight:'bold'},boxWidth:10,padding:5}}}}});
+  ngSrcChart=dc(ngSrcChart);ngSrcChart=new Chart(document.getElementById('chart-ng-source'),{type:'doughnut',plugins:[PIE3D],data:{labels:Object.keys(src),datasets:[{data:Object.values(src),backgroundColor:Object.keys(src).map(k=>SRC_COLOR[k]||'#94a3b8'),borderWidth:2,borderColor:'#fff'}]},options:{layout:{padding:{top:10,right:10}},responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:9,weight:'bold'},boxWidth:10,padding:5}}}}});
   const dt={};scrapData.forEach(s=>{const k=s.jenisCacat||'-';dt[k]=(dt[k]||0)+(parseInt(s.qty)||0);});
   const topDT=Object.entries(dt).sort((x,y)=>y[1]-x[1]).slice(0,5);
-  defChart=dc(defChart);defChart=new Chart(document.getElementById('chart-defect-type'),{type:'bar',data:{labels:topDT.map(d=>d[0].length>14?d[0].slice(0,14)+'…':d[0]),datasets:[{label:'QTY NG',data:topDT.map(d=>d[1]),backgroundColor:'#8b5cf6',borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:9}}},x:{grid:{display:false},ticks:{font:{size:9}}}},plugins:{legend:{display:false}}}});
+  defChart=dc(defChart);defChart=new Chart(document.getElementById('chart-defect-type'),{type:'bar',plugins:[BAR3D],data:{labels:topDT.map(d=>d[0].length>14?d[0].slice(0,14)+'…':d[0]),datasets:[{label:'QTY NG',data:topDT.map(d=>d[1]),backgroundColor:'#8b5cf6',maxBarThickness:28}]},options:{layout:{padding:{top:10,right:10}},responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:9}}},x:{grid:{display:false},ticks:{font:{size:9}}}},plugins:{legend:{display:false}}}});
 
   // Top PIC dengan NG terbanyak — pakai field "pic" yang sudah diisi di form NG,
   // membantu evaluasi/pembinaan operator/inspektor.
   const pm={};scrapData.forEach(s=>{const k=(s.pic||'-').trim()||'-';pm[k]=(pm[k]||0)+(parseInt(s.qty)||0);});
   const topPic=Object.entries(pm).sort((x,y)=>y[1]-x[1]).slice(0,5);
-  picChart=dc(picChart);picChart=new Chart(document.getElementById('chart-pic'),{type:'bar',data:{labels:topPic.map(d=>d[0].length>14?d[0].slice(0,14)+'…':d[0]),datasets:[{label:'QTY NG',data:topPic.map(d=>d[1]),backgroundColor:'#f97316',borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',scales:{x:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:9}}},y:{grid:{display:false},ticks:{font:{size:9}}}},plugins:{legend:{display:false}}}});
+  picChart=dc(picChart);picChart=new Chart(document.getElementById('chart-pic'),{type:'bar',plugins:[BAR3D],data:{labels:topPic.map(d=>d[0].length>14?d[0].slice(0,14)+'…':d[0]),datasets:[{label:'QTY NG',data:topPic.map(d=>d[1]),backgroundColor:'#f97316',maxBarThickness:28}]},options:{layout:{padding:{top:10,right:10}},responsive:true,maintainAspectRatio:false,indexAxis:'y',scales:{x:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:9}}},y:{grid:{display:false},ticks:{font:{size:9}}}},plugins:{legend:{display:false}}}});
 
   // Tren yield 14 hari terakhir — hari tanpa data checked dilubangi (bukan
   // dianggap 100%) supaya grafiknya tidak menyesatkan.
@@ -1413,7 +1470,7 @@ function renderCharts(acts){
     (dayData&&dayData.aktivitas||[]).forEach(function(a){dc2+=+a.qty||0;do2+=+a.ok||0;});
     yieldTren.push(dc2?(do2/dc2*100):null);
   }
-  trendChart=dc(trendChart);trendChart=new Chart(document.getElementById('chart-trend'),{type:'line',data:{labels:labelTren,datasets:[{label:'Yield %',data:yieldTren,borderColor:'#10b981',backgroundColor:'rgba(16,185,129,.12)',fill:true,tension:.3,spanGaps:true,pointRadius:3,pointBackgroundColor:'#10b981'}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:100,grid:{color:'#f1f5f9'},ticks:{font:{size:9},callback:function(v){return v+'%';}}},x:{grid:{display:false},ticks:{font:{size:9}}}},plugins:{legend:{display:false}}}});
+  trendChart=dc(trendChart);trendChart=new Chart(document.getElementById('chart-trend'),{type:'line',plugins:[LINE3D],data:{labels:labelTren,datasets:[{label:'Yield %',data:yieldTren,borderColor:'#10b981',backgroundColor:'rgba(16,185,129,.12)',fill:false,tension:0,spanGaps:true,pointRadius:3,pointBackgroundColor:'#10b981'}]},options:{layout:{padding:{top:10,right:10}},responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:100,grid:{color:'#f1f5f9'},ticks:{font:{size:9},callback:function(v){return v+'%';}}},x:{grid:{display:false},ticks:{font:{size:9}}}},plugins:{legend:{display:false}}}});
 }
 
 // ── DASHBOARD ──
@@ -1469,7 +1526,7 @@ function dcRender(k,jump){
     if(k==='log')document.querySelectorAll('.dc-mode').forEach(b=>b.classList.toggle('on',b.dataset.m===dcMode));
     const mx=Math.max(1,...D),box=document.getElementById(k+'-dc-bars'),today=todayStr(),sel=k==='log'?document.getElementById('log-f-date').value:'';
     const left=box.scrollLeft;
-    box.innerHTML=D.map((v,i)=>{const d=pre+pad(i+1),on=d===(sel||today);return '<div class="dc-col'+(on?' on':'')+'"'+(k==='log'?' onclick="dcPick(\''+d+'\')"':'')+'><span>'+(v||'')+'</span><i style="height:'+(v?Math.max(6,v/mx*88):3)+'px;'+(v?'':'background:#e2e8f0;')+'"></i><b>'+(i+1)+'</b></div>';}).join('');
+    box.innerHTML=D.map((v,i)=>{const d=pre+pad(i+1),on=d===(sel||today);return '<div class="dc-col'+(on?' on':'')+'"'+(k==='log'?' onclick="dcPick(\''+d+'\')"':'')+'><span>'+(v||'')+'</span><i class="'+(v?'':'nol')+'" style="height:'+(v?Math.max(6,v/mx*88):3)+'px;'+(v?'':'background:#e2e8f0;')+'"></i><b>'+(i+1)+'</b></div>';}).join('');
     const t=box.querySelector('.on');
     box.scrollLeft=jump&&t?t.offsetLeft-box.clientWidth/2:(jump?0:left);
 }
@@ -2976,7 +3033,7 @@ function renderLemburChart(){
     let h='',l='';
     for(let i=0;i<12;i++){
         const on=i===lbCalMonth,ht=Math.max(3,D[i]/mx*92);
-        h+='<div onclick="lbChartPick('+i+')" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;cursor:pointer;"><span style="font-size:8px;font-weight:700;color:'+(on?'#4f46e5':'#94a3b8')+';white-space:nowrap;">'+(D[i]>0?fmt(D[i]):'')+'</span><div style="width:100%;height:'+ht+'px;border-radius:5px 5px 2px 2px;background:'+(on?'#4f46e5':(D[i]>0?'#c7d2fe':'#e2e8f0'))+';"></div></div>';
+        h+='<div onclick="lbChartPick('+i+')" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;cursor:pointer;"><span style="font-size:8px;font-weight:700;color:'+(on?'#4f46e5':'#94a3b8')+';white-space:nowrap;">'+(D[i]>0?fmt(D[i]):'')+'</span><div class="bar3d" style="height:'+ht+'px;--c:'+(on?'#4f46e5':(D[i]>0?'#a5b4fc':'#e2e8f0'))+';"></div></div>';
         l+='<div style="flex:1;min-width:0;text-align:center;font-size:9px;font-weight:'+(on?800:600)+';color:'+(on?'#4f46e5':'#94a3b8')+';">'+LB_BULAN[i].slice(0,3)+'</div>';
     }
     document.getElementById('lb-chart-bars').innerHTML=h;
