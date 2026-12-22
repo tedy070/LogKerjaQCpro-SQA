@@ -653,6 +653,7 @@
         <button type="button" data-grup="lembur" onclick="openLemburKalkulator()" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;cursor:pointer;font-family:inherit;"><span style="width:38px;height:38px;border-radius:11px;background:#eef2ff;color:#4338ca;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;"><i class="fas fa-calculator"></i></span><span style="flex:1;min-width:0;"><span style="display:block;font-size:13px;font-weight:800;color:#0f172a;">Kalkulator Lembur</span><span style="display:block;font-size:10.5px;color:#64748b;margin-top:2px;">Hitung estimasi jam lembur dan hasilnya tanpa menyimpan data.</span></span><i class="fas fa-chevron-right" style="color:#cbd5e1;font-size:11px;"></i></button>
         <button type="button" data-grup="lembur" onclick="openLemburPengaturan()" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;cursor:pointer;font-family:inherit;"><span style="width:38px;height:38px;border-radius:11px;background:#f1f5f9;color:#475569;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;"><i class="fas fa-gear"></i></span><span style="flex:1;min-width:0;"><span style="display:block;font-size:13px;font-weight:800;color:#0f172a;">Pengaturan Lembur</span><span style="display:block;font-size:10.5px;color:#64748b;margin-top:2px;">Gaji default, nama dan warna watermark foto, bahasa lokasi.</span></span><i class="fas fa-chevron-right" style="color:#cbd5e1;font-size:11px;"></i></button>
     </div>
+    <div id="app-version-card" style="margin:22px auto 8px;max-width:520px;padding:14px 16px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0;text-align:center;font-size:11.5px;line-height:1.6;color:#64748b;"></div>
 </div>
 
 <!-- ════ VIEW: ARSIP ════ -->
@@ -672,7 +673,6 @@
     </div>
 </div>
 
-<div id="app-version-card" style="margin:22px auto 8px;max-width:520px;padding:14px 16px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0;text-align:center;font-size:11.5px;line-height:1.6;color:#64748b;"></div>
 </div></main>
 
 <!-- ════ BOTTOM NAV ════ -->
@@ -1217,10 +1217,11 @@ const API_URL   = 'https://script.google.com/macros/s/AKfycbzXVnReOJJTn6NOzNtpv5
 const API_TOKEN = '';
 // ══════════════════════════════════════════════════════════════
 //  RIWAYAT VERSI — tambahkan entri BARU DI PALING ATAS setiap update.
-//  Entri pertama otomatis tampil di kartu versi (bagian bawah halaman).
+//  Entri pertama otomatis tampil di kartu versi (bagian bawah menu Pengaturan).
 // ══════════════════════════════════════════════════════════════
 const APP_NAME = 'LogKerja QC Pro';
 const APP_RELEASES = [
+  { v:'v1.0.2', tgl:'22 Des 2026', jam:'21:34', cat:'kartu versi kini hanya tampil di menu Pengaturan' },
   { v:'v1.0.1', tgl:'22 Des 2026', jam:'21:23', cat:'pesan gagal koneksi kini menampilkan penyebab asli, dan kartu versi aplikasi ditambahkan' },
   { v:'v1.0.0', tgl:'22 Des 2026', jam:'20:00', cat:'migrasi ke GitHub Pages dengan backend Google Apps Script' }
 ];
